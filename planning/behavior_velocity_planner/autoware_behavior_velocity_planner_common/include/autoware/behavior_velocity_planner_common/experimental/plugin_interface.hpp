@@ -49,7 +49,6 @@ public:
     const Trajectory & path, const rclcpp::Time & stamp, const PlannerData & planner_data) = 0;
   virtual const char * getModuleName() = 0;
 };
-
 }  // namespace autoware::behavior_velocity_planner::experimental
 
 #endif  // AUTOWARE__BEHAVIOR_VELOCITY_PLANNER_COMMON__EXPERIMENTAL__PLUGIN_INTERFACE_HPP_
