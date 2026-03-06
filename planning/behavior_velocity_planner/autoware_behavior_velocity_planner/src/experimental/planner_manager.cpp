@@ -20,10 +20,12 @@
 
 namespace autoware::behavior_velocity_planner::experimental
 {
-BehaviorVelocityPlannerManager::BehaviorVelocityPlannerManager()
+BehaviorVelocityPlannerManager::BehaviorVelocityPlannerManager(
+  const std::shared_ptr<autoware_self_test_infrastructure::ISelfTestRegistry> & self_test_registry)
 : plugin_loader_(
     "autoware_behavior_velocity_planner",
-    "autoware::behavior_velocity_planner::experimental::PluginInterface")
+    "autoware::behavior_velocity_planner::experimental::PluginInterface"),
+  self_test_registry_(self_test_registry)
 {
 }
 
@@ -36,7 +38,7 @@ void BehaviorVelocityPlannerManager::launchScenePlugin(
   }
 
   const auto plugin = plugin_loader_.createSharedInstance(name);
-  plugin->init(node);
+  plugin->init(node, self_test_registry_);
 
   // Check if the plugin is already registered.
   for (const auto & running_plugin : scene_manager_plugins_) {

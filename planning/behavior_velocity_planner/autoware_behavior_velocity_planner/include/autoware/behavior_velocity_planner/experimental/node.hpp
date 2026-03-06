@@ -17,6 +17,7 @@
 
 #include "planner_manager.hpp"
 
+#include <autoware_self_test_infrastructure/self_test_infrastructure.hpp>
 #include <autoware_utils_debug/published_time_publisher.hpp>
 #include <autoware_utils_logging/logger_level_configure.hpp>
 #include <autoware_utils_rclcpp/polling_subscriber.hpp>
@@ -113,6 +114,7 @@ private:
 
   // member
   PlannerData planner_data_;
+  std::shared_ptr<autoware_self_test_infrastructure::SelfTestInfrastructure> self_test_infrastructure_;
   BehaviorVelocityPlannerManager planner_manager_;
   bool is_driving_forward_{true};
   autoware_utils_system::StopWatch<std::chrono::milliseconds> stop_watch_;

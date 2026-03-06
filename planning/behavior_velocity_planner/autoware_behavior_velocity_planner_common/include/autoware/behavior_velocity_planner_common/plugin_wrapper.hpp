@@ -19,6 +19,7 @@
 
 #include <memory>
 #include <optional>
+#include <type_traits>
 
 namespace autoware::behavior_velocity_planner
 {
@@ -27,7 +28,20 @@ template <class T>
 class PluginWrapper : public PluginInterface
 {
 public:
-  void init(rclcpp::Node & node) override { scene_manager_ = std::make_unique<T>(node); }
+  void init(
+    rclcpp::Node & node,
+    const std::shared_ptr<autoware_self_test_infrastructure::ISelfTestRegistry> & self_test_registry)
+    override
+  {
+    if constexpr (
+      std::is_constructible_v<
+        T, rclcpp::Node &,
+        const std::shared_ptr<autoware_self_test_infrastructure::ISelfTestRegistry> &>) {
+      scene_manager_ = std::make_unique<T>(node, self_test_registry);
+    } else {
+      scene_manager_ = std::make_unique<T>(node);
+    }
+  }
   RequiredSubscriptionInfo getRequiredSubscriptions() override
   {
     return scene_manager_->getRequiredSubscriptions();

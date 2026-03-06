@@ -22,6 +22,11 @@
 
 #include <memory>
 
+namespace autoware_self_test_infrastructure
+{
+class ISelfTestRegistry;
+}  // namespace autoware_self_test_infrastructure
+
 namespace autoware::behavior_velocity_planner
 {
 
@@ -29,7 +34,10 @@ class PluginInterface
 {
 public:
   virtual ~PluginInterface() = default;
-  virtual void init(rclcpp::Node & node) = 0;
+  virtual void init(
+    rclcpp::Node & node,
+    const std::shared_ptr<autoware_self_test_infrastructure::ISelfTestRegistry> &
+      self_test_registry) = 0;
   virtual RequiredSubscriptionInfo getRequiredSubscriptions() = 0;
   virtual void plan(autoware_internal_planning_msgs::msg::PathWithLaneId * path) = 0;
   virtual void updateSceneModuleInstances(

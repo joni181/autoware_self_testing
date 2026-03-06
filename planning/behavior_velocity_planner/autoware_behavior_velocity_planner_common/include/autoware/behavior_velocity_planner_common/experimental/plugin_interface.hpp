@@ -21,6 +21,11 @@
 
 #include <vector>
 
+namespace autoware_self_test_infrastructure
+{
+class ISelfTestRegistry;
+}  // namespace autoware_self_test_infrastructure
+
 namespace autoware::behavior_velocity_planner::experimental
 {
 using Trajectory = autoware::experimental::trajectory::Trajectory<
@@ -30,7 +35,10 @@ class PluginInterface
 {
 public:
   virtual ~PluginInterface() = default;
-  virtual void init(rclcpp::Node & node) = 0;
+  virtual void init(
+    rclcpp::Node & node,
+    const std::shared_ptr<autoware_self_test_infrastructure::ISelfTestRegistry> &
+      self_test_registry) = 0;
   virtual RequiredSubscriptionInfo getRequiredSubscriptions() = 0;
   virtual void plan(
     Trajectory & path, const std_msgs::msg::Header & header,

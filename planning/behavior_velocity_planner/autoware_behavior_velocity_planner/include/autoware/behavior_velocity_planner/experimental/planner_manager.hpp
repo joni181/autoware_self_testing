@@ -22,13 +22,20 @@
 #include <string>
 #include <vector>
 
+namespace autoware_self_test_infrastructure
+{
+class ISelfTestRegistry;
+}  // namespace autoware_self_test_infrastructure
+
 namespace autoware::behavior_velocity_planner::experimental
 {
 
 class BehaviorVelocityPlannerManager
 {
 public:
-  BehaviorVelocityPlannerManager();
+  explicit BehaviorVelocityPlannerManager(
+    const std::shared_ptr<autoware_self_test_infrastructure::ISelfTestRegistry> &
+    self_test_registry = nullptr);
   void launchScenePlugin(rclcpp::Node & node, const std::string & name);
   void removeScenePlugin(rclcpp::Node & node, const std::string & name);
 
@@ -44,6 +51,7 @@ private:
   pluginlib::ClassLoader<PluginInterface> plugin_loader_;
   std::vector<std::shared_ptr<PluginInterface>> scene_manager_plugins_;
   RequiredSubscriptionInfo required_subscriptions_;
+  std::shared_ptr<autoware_self_test_infrastructure::ISelfTestRegistry> self_test_registry_;
 };
 }  // namespace autoware::behavior_velocity_planner::experimental
 

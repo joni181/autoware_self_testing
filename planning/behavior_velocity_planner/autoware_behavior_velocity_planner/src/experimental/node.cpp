@@ -51,7 +51,10 @@ BehaviorVelocityPlannerNode::BehaviorVelocityPlannerNode(const rclcpp::NodeOptio
 : Node("behavior_velocity_planner_node", node_options),
   tf_buffer_(this->get_clock()),
   tf_listener_(tf_buffer_),
-  planner_data_(*this)
+  planner_data_(*this),
+  self_test_infrastructure_(
+    std::make_shared<autoware_self_test_infrastructure::SelfTestInfrastructure>()),
+  planner_manager_(self_test_infrastructure_->get_registry())
 {
   using std::placeholders::_1;
   using std::placeholders::_2;
@@ -89,6 +92,8 @@ BehaviorVelocityPlannerNode::BehaviorVelocityPlannerNode(const rclcpp::NodeOptio
 
   // is simulation or not
   planner_data_.is_simulation = declare_parameter<bool>("is_simulation");
+
+  self_test_infrastructure_->initialize_test_api(*this);
 
   // Initialize PlannerManager
   for (const auto & name : declare_parameter<std::vector<std::string>>("launch_modules")) {

@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.14)
 project(autoware_behavior_velocity_planner)
 
 find_package(autoware_cmake REQUIRED)
+find_package(autoware_self_test_infrastructure REQUIRED)
 
 autoware_package()
 
